@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Cirql design tokens — single source of truth for color,
+   spacing, radius, shadow, and motion. Change values here to
+   restyle the whole app.
+   ============================================================ */
+@theme {
+  --font-sans: "Inter", -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, Menlo, monospace;
+
+  /* Core surfaces */
+  --color-bg: #030711;
+  --color-bg-raised: #070c19;
+  --color-surface: #0b1120;
+  --color-surface-hover: #101a2e;
+  --color-surface-2: #0e1526;
+  --color-border: #1c2637;
+  --color-border-strong: #2c3a56;
+
+  /* Text */
+  --color-ink: #f4f6fb;
+  --color-ink-muted: #9aa4bc;
+  --color-ink-faint: #5b6479;
+
+  /* Brand accents */
+  --color-teal-50: #ecfdf9;
+  --color-teal-300: #6ee7d8;
+  --color-teal-400: #2dd4bf;
+  --color-teal-500: #14b8a6;
+  --color-cyan-400: #22d3ee;
+  --color-cyan-500: #18bde5;
+  --color-indigo-400: #818cf8;
+  --color-indigo-500: #6366f1;
+  --color-amber-400: #f5a524;
+  --color-rose-400: #fb7185;
+  --color-emerald-400: #34d399;
+
+  --shadow-card: 0 1px 0 0 rgba(255,255,255,0.03) inset, 0 20px 40px -24px rgba(0,0,0,0.6);
+  --shadow-card-hover: 0 1px 0 0 rgba(255,255,255,0.04) inset, 0 28px 56px -20px rgba(0,0,0,0.65);
+  --shadow-pop: 0 30px 80px rgba(0,0,0,0.55);
+
+  --radius-card: 16px;
+  --radius-control: 12px;
+
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fade-in: fade-in 0.3s ease both;
+  --animate-scale-in: scale-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    font-family: var(--font-sans);
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(99,102,241,0.14), transparent 60%),
+      radial-gradient(800px 500px at 85% 0%, rgba(45,212,191,0.08), transparent 55%),
+      var(--color-bg);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  #root {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1, h2, h3, h4 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  /* Visible, consistent focus ring for keyboard users */
+  :focus-visible {
+    outline: 2px solid var(--color-teal-400);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: rgba(45, 212, 191, 0.3);
+  }
+}
+
+@layer utilities {
+  .text-gradient-brand {
+    background: linear-gradient(90deg, var(--color-cyan-500), var(--color-cyan-400));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-grid-fade {
+    background-image:
+      linear-gradient(to bottom, transparent, var(--color-bg) 90%),
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,0.06) 1px, transparent 0);
+    background-size: 100% 100%, 28px 28px;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sr-only-focusable:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
