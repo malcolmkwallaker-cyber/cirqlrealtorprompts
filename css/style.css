@@ -283,6 +283,97 @@ h1, h2, h3 {
   margin-top: 44px;
 }
 
+.hero-actions-note {
+  margin-top: 16px;
+  font-size: 0.84rem;
+  color: rgba(240,233,225,0.65);
+}
+.hero-actions-note a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.hero-actions-note a:hover { color: var(--cream); }
+
+/* ---------- Open House callout ---------- */
+.btn--sm { padding: 12px 22px; font-size: 0.74rem; }
+
+.open-house {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px 26px;
+  margin-top: 36px;
+  padding: 20px 26px;
+  background: rgba(200, 168, 96, 0.1);
+  border: 1px solid rgba(200, 168, 96, 0.5);
+  border-radius: var(--radius-md);
+}
+
+.open-house-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.open-house-icon svg { width: 20px; height: 20px; stroke: var(--navy); }
+
+.open-house-copy { flex: 1 1 220px; }
+
+.open-house-label {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.open-house-copy strong {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--white);
+}
+
+.open-house-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Open House section (repeated below the fold) */
+.openhouse-panel {
+  background: var(--navy);
+  color: var(--cream);
+  border-radius: var(--radius-lg);
+  padding: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.openhouse-panel .oh-info h3 {
+  color: var(--white);
+  font-size: 1.6rem;
+  margin-top: 10px;
+}
+
+.openhouse-panel .oh-info p {
+  margin-top: 10px;
+  color: rgba(240,233,225,0.7);
+  max-width: 46ch;
+}
+
+.openhouse-panel .oh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
 /* ---------- Sections ---------- */
 section { padding: 96px 0; }
 
@@ -593,4 +684,6 @@ section { padding: 96px 0; }
   .agent { padding: 40px 26px; }
   section { padding: 72px 0; }
   .hero-content { padding-top: 150px; }
+  .openhouse-panel { padding: 40px 26px; justify-content: flex-start; }
+  .open-house { padding: 18px; }
 }
